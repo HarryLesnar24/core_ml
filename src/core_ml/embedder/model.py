@@ -3,7 +3,7 @@ import torch
 import asyncio
 from typing import List
 import torch.nn.functional as F
-from transformers import PreTrainedTokenizerBase
+from transformers import PreTrainedTokenizerBase, AutoTokenizer
 from optimum.onnxruntime import ORTModelForFeatureExtraction
 
 
@@ -13,9 +13,9 @@ class EmbeddingService:
         self._model = None
 
     # @classmethod
-    def initialize(self, tokenizerModel: PreTrainedTokenizerBase, embeddingModel: str):
+    def initialize(self, embeddingModel: str):
         if self._model is None:
-            self._tokenizer = tokenizerModel
+            self._tokenizer = AutoTokenizer.from_pretrained(embeddingModel)
 
             self._model = ORTModelForFeatureExtraction.from_pretrained(
                 embeddingModel,

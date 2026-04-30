@@ -6,9 +6,10 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "hf-xet>=1.4.3",
-    "optimum[onnxruntime]>=1.17.1",
+    "onnxruntime==1.25.0",
+    "optimum[onnxruntime]==2.1.0",
     "torch>=2.11.0",
-    "transformers==4.57.5",
+    "transformers==4.57.6",
 ]
 
 [tool.uv.sources]
